@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { setSession } from '@/lib/session';
-import { homeRouteFor } from '@/login/home-route';
 import { LoginForm } from '@/login/login-form';
 
 export default function LoginScreen() {
@@ -11,10 +10,7 @@ export default function LoginScreen() {
       <LoginForm
         onSuccess={({ token, user }) => {
           setSession({ token, user });
-          const route = homeRouteFor(user.roles);
-          if (route) {
-            router.replace(route);
-          }
+          router.replace('/home');
         }}
         onCreateUser={() => router.push('/create-user')}
       />
